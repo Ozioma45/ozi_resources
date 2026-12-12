@@ -16,7 +16,12 @@ export type Guide = {
   description: string;
   /** Separate several topics with " / ". */
   category: string;
-  type: "Guide" | "Practical Guide" | "Command Library" | "Toolkit" | "Playbook";
+  type:
+    | "Guide"
+    | "Practical Guide"
+    | "Command Library"
+    | "Toolkit"
+    | "Playbook";
   /** YYYY-MM-DD */
   datePublished: string;
   tags: string[];
@@ -28,12 +33,12 @@ export type Guide = {
   cover?: { lines: string[] } | { image: string; alt: string };
   /** Optional 1200x630 image in /public, used when the link is shared. */
   ogImage?: string;
-} & (
+} &
   /** Most guides: a content file rendered by the shared guide template. */
-  | { content: () => Promise<{ default: GuideContent }>; path?: never }
-  /** A guide that already has its own custom page. */
-  | { path: string; content?: never }
-);
+  (| { content: () => Promise<{ default: GuideContent }>; path?: never }
+    /** A guide that already has its own custom page. */
+    | { path: string; content?: never }
+  );
 
 export const guides: Guide[] = [
   {
@@ -70,5 +75,23 @@ export const guides: Guide[] = [
     cover: { lines: ["“Who can build a website", "for my small business?”"] },
     ogImage: "/og/answer-engine-optimization.png",
     content: () => import("@/content/guides/answer-engine-optimization"),
+  },
+  {
+    id: "ai-automation",
+    slug: "ai-automation",
+    title: "AI Automation: The Complete Beginner\u2019s Guide",
+    shortTitle: "AI Automation",
+    description:
+      "Understand AI automation, explore real-world business use cases, discover the tools behind it, and learn how to start building systems that solve real problems.",
+    category: "AI / Automation",
+    type: "Practical Guide",
+    datePublished: "2026-12-12",
+    tags: ["ai-automation", "automation", "n8n", "business", "workflows"],
+    relatedIds: ["answer-engine-optimization", "claude-code-commands"],
+    featured: true,
+    published: true,
+    cover: { lines: ["Message in.", "AI sorts it.", "Team notified."] },
+    ogImage: "/og/ai-automation.png",
+    content: () => import("@/content/guides/ai-automation"),
   },
 ];
